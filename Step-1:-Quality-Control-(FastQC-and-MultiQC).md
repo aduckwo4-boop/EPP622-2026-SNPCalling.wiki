@@ -5,8 +5,25 @@
 Comments 
 
 ```
-commands
+cd /lustre/isaac24/proj/UTK0505/aduckwo4/622_test2
+mkdir 01_fastqc
+cd 01_fastqc
+ln -s ../reads/*fastq.gz
+ls -l
+nano fastqc.bash
 ```
+```bash
+for file in *fastq.gz
+do
+    fastqc -t 2 $file
+done
+```
+```bash
+bash fastqc.bash
+multiqc . 
+scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/622_test2/01_fastqc/multiqc_report.html ~/Downloads
+```
+
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
@@ -28,8 +45,8 @@ For each sample, report R1 + R2.
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
-| A | \- | \- | \- |
-| B | \- | \- | \- |
-| C | \- | \- | \- |
-| D | \- | \- | \- |
+| A | \804650 | \120697500 | \- |
+| B | \160930 | \24139500 | \- |
+| C | \804650 | \120697500 | \- |
+| D | \804650 | \120697500 | \- |
 
