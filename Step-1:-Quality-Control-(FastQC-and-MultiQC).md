@@ -1,0 +1,35 @@
+## Step 1: Quality Control (FastQC + MultiQC)
+
+### Commands
+
+Comments 
+
+```
+commands
+```
+
+MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
+
+```
+for f in *.fastq.gz; do
+  echo -ne "$f\t"
+  zcat "$f" | awk 'NR%4==2{r++; b+=length($0)} END{printf "%d\t%d\t%.1f\n", r, b, b/r}'
+done | column -t
+```
+
+This gives the total reads, then the total bases, then the average read length for each file.
+
+### Results
+
+MultiQC report path and name: `_______`
+
+One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
+For each sample, report R1 + R2.
+
+| Sample | Total reads | Total bases | Quality issues? |
+| --- | --- | --- | --- |
+| A | \- | \- | \- |
+| B | \- | \- | \- |
+| C | \- | \- | \- |
+| D | \- | \- | \- |
+
