@@ -6,7 +6,7 @@ Your Name: Alexandra Duckworth
 
 Server: /lustre/isaac24/proj/UTK0505/aduckwo4/622_test2
 
-Repository URL: -
+Repository URL: https://github.com/aduckwo4-boop/EPP622-2026-SNPCalling/wiki
 
 ## Setup
 
