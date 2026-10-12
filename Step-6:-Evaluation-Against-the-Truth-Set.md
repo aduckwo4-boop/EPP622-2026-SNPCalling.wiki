@@ -49,6 +49,55 @@ From `this folder` that holds all my analysis, here is the directory structure (
 
 ```
 #output of tree command:
+├── all_samples.gentle.vcf.gz -> ../04_bcftools/all_samples.gentle.vcf.gz
+├── all_samples.raw.vcf.gz -> ../04_bcftools/all_samples.raw.vcf.gz
+├── all_samples.stringent.vcf.gz -> ../04_bcftools/all_samples.stringent.vcf.gz
+├── evaluate_snps_v4.py -> ../check/evaluate_snps_v4.py
+├── gentle_results
+│   ├── Sample_A_gentle_false_negatives.tsv
+│   ├── Sample_A_gentle_false_positives.tsv
+│   ├── Sample_A_gentle_genotype_confusion.tsv
+│   ├── Sample_B_gentle_false_negatives.tsv
+│   ├── Sample_B_gentle_false_positives.tsv
+│   ├── Sample_B_gentle_genotype_confusion.tsv
+│   ├── Sample_C_gentle_false_negatives.tsv
+│   ├── Sample_C_gentle_false_positives.tsv
+│   ├── Sample_C_gentle_genotype_confusion.tsv
+│   ├── Sample_D_gentle_false_negatives.tsv
+│   ├── Sample_D_gentle_false_positives.tsv
+│   ├── Sample_D_gentle_genotype_confusion.tsv
+│   └── summary_all_runs.tsv
+├── raw_results
+│   ├── Sample_A_raw_false_negatives.tsv
+│   ├── Sample_A_raw_false_positives.tsv
+│   ├── Sample_A_raw_genotype_confusion.tsv
+│   ├── Sample_B_raw_false_negatives.tsv
+│   ├── Sample_B_raw_false_positives.tsv
+│   ├── Sample_B_raw_genotype_confusion.tsv
+│   ├── Sample_C_raw_false_negatives.tsv
+│   ├── Sample_C_raw_false_positives.tsv
+│   ├── Sample_C_raw_genotype_confusion.tsv
+│   ├── Sample_D_raw_false_negatives.tsv
+│   ├── Sample_D_raw_false_positives.tsv
+│   ├── Sample_D_raw_genotype_confusion.tsv
+│   └── summary_all_runs.tsv
+├── stringent_results
+│   ├── Sample_A_stringent_false_negatives.tsv
+│   ├── Sample_A_stringent_false_positives.tsv
+│   ├── Sample_A_stringent_genotype_confusion.tsv
+│   ├── Sample_B_stringent_false_negatives.tsv
+│   ├── Sample_B_stringent_false_positives.tsv
+│   ├── Sample_B_stringent_genotype_confusion.tsv
+│   ├── Sample_C_stringent_false_negatives.tsv
+│   ├── Sample_C_stringent_false_positives.tsv
+│   ├── Sample_C_stringent_genotype_confusion.tsv
+│   ├── Sample_D_stringent_false_negatives.tsv
+│   ├── Sample_D_stringent_false_positives.tsv
+│   ├── Sample_D_stringent_genotype_confusion.tsv
+│   └── summary_all_runs.tsv
+└── truth_snps.vcf -> ../check/truth_snps.vcf
+
+
 ```
 
 ### Results
