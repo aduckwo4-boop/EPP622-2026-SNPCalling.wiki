@@ -12,6 +12,8 @@ python3 evaluate_snps_v4.py \
     --all-samples --tag strict --outdir outdir
 ```
 
+The raw, gently filtered, and stringently filtered SNP calls were compared against the provided truth SNP dataset. The evaluation calculated true positives (TP), false positives (FP), false negatives (FN), precision, recall, and F1 scores for each sample to assess how filtering affected SNP-calling accuracy.
+Created the evaluation directory and linked the required files:
 ```
 mkdir -p 06_evaluate_snps
 cd 06_evaluate_snps
@@ -21,6 +23,22 @@ ln -s ../04_bcftools/all_samples.gentle.vcf.gz .
 ln -s ../04_bcftools/all_samples.stringent.vcf.gz .
 ln -s ../04_bcftools/all_samples.raw.vcf.gz .
 
+
+
+# mkdir -p: creates the evaluation directory if it does not exist.
+# cd: changes to the evaluation directory.
+# ln -s: creates symbolic links without copying the original files.
+# evaluate_snps_v4.py: Python script used to evaluate SNP calls.
+# truth_snps.vcf: reference dataset containing known SNPs.
+# all_samples.gentle.vcf.gz: gently filtered SNP calls.
+# all_samples.stringent.vcf.gz: stringently filtered SNP calls.
+# all_samples.raw.vcf.gz: unfiltered SNP calls.
+# .: places the symbolic links in the current directory.
+```
+
+Ran the evaluation for all three filtering approaches:
+```
+#Gentle filtering
 python3 evaluate_snps_v4.py \
   --truth truth_snps.vcf \
   --calls all_samples.gentle.vcf.gz \
@@ -28,6 +46,7 @@ python3 evaluate_snps_v4.py \
   --tag gentle \
   --outdir gentle_results
 
+#Stringent Filtering
 python3 evaluate_snps_v4.py \
   --truth truth_snps.vcf \
   --calls all_samples.stringent.vcf.gz \
@@ -35,12 +54,21 @@ python3 evaluate_snps_v4.py \
   --tag stringent \
   --outdir stringent_results
 
+#Raw SNP Calls
 python3 evaluate_snps_v4.py \
   --truth truth_snps.vcf \
   --calls all_samples.raw.vcf.gz \
   --all-samples \
   --tag raw \
   --outdir raw_results
+
+
+# python3: executes the SNP evaluation Python script.
+# --truth: specifies the VCF containing the known true SNPs.
+# --calls: specifies the VCF containing the SNP calls being evaluated.
+# --all-samples: evaluates each sample in the multisample VCF.
+# --tag: assigns a label identifying the filtering approach.
+# --outdir: specifies the directory for evaluation results.
 ```
 
 ## Directory structure
