@@ -73,7 +73,8 @@ done
 ```
 bash run_sam.sh
 multiqc .
-scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/622_test2/03_bwamem2/multiqc_report.html ~/Downloads/
+cp multiqc_report.html multiqc_bam_report.html
+scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/622_test2/03_bwamem2/multiqc_bam_report.html ~/Downloads/
 ```
 
 ### Results
