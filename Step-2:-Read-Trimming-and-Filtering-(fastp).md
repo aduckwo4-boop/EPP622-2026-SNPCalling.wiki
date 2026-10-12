@@ -9,7 +9,40 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 Comments 
 
 ```
-commands
+mkdir 02_fastp
+cd 02_fastp
+ln -s ../reads/*gz . 
+mkdir fastp_trimmed
+mkdir trimmed_fastqc
+nano run_fastp.sh
+```
+```
+for R1 in Sample_*_R1.fastq.gz
+do
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+
+    echo "$R1"
+    echo "$basename"
+
+
+    fastp --in1 ${basename}_R1.fastq.gz \
+        --out1 fastp_trimmed/${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 fastp_trimmed/${basename}_R2.trimmed.fastq.gz \
+        --trim_poly_g \
+        --detect_adapter_for_pe \
+        --thread 2 \
+        --json fastp_trimmed/${basename}.fastp.json \
+        --html fastp_trimmed/${basename}.fastp.html
+done
+```
+
+```
+fastqc fastp_trimmed/*.fastq.gz -o trimmed_fastqc -t 2
+multiqc trimmed_fastqc -o trimmed_fastqc -n multiqc_trimmed_report.html
+```
+```
+scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/622_test2/02_fastp/trimmed_fastqc/multiqc_trimmed_report.html ~/Downloads/
 ```
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
@@ -31,8 +64,8 @@ For each sample, report R1 + R2. Use the reference genome size above to calculat
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
-| A | \- | \- | \- | \- |
-| B | \- | \- | \- | \- |
-| C | \- | \- | \- | \- |
-| D | \- | \- | \- | \- |
+| A | R1:804650 R2:804650 | R1:804650 R2:804650 | 150.0 | 150.0 |
+| B | R1:160930 R2:160930 | R1:160930 R2:160930 | 150.0 | 150.0 |
+| C | R1:804650 R2:804650 | R1:788629 R2:788629  | 150.0 | R1: 125.9 R2: 125.8 |
+| D | R1:804650 R2:804650 | R1:804650 R2:804650| 150.0 | 150.0 |
 
