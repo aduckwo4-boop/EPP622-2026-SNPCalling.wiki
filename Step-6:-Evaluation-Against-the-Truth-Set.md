@@ -13,7 +13,34 @@ python3 evaluate_snps_v4.py \
 ```
 
 ```
-code
+mkdir -p 06_evaluate_snps
+cd 06_evaluate_snps
+ln -s ../check/evaluate_snps_v4.py .
+ln -s ../check/truth_snps.vcf .
+ln -s ../04_bcftools/all_samples.gentle.vcf.gz .
+ln -s ../04_bcftools/all_samples.stringent.vcf.gz .
+ln -s ../04_bcftools/all_samples.raw.vcf.gz .
+
+python3 evaluate_snps_v4.py \
+  --truth truth_snps.vcf \
+  --calls all_samples.gentle.vcf.gz \
+  --all-samples \
+  --tag gentle \
+  --outdir gentle_results
+
+python3 evaluate_snps_v4.py \
+  --truth truth_snps.vcf \
+  --calls all_samples.stringent.vcf.gz \
+  --all-samples \
+  --tag stringent \
+  --outdir stringent_results
+
+python3 evaluate_snps_v4.py \
+  --truth truth_snps.vcf \
+  --calls all_samples.raw.vcf.gz \
+  --all-samples \
+  --tag raw \
+  --outdir raw_results
 ```
 
 ## Directory structure
