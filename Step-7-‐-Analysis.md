@@ -27,7 +27,7 @@ Chromosome: NC_001133.9 (Chromosome I)
 Position: 220,026
 Expected SNP: T to C
 
-<img width="1992" height="1016" alt="4170A16E-9791-43A6-B8DC-78E089ECD721" src="https://github.com/user-attachments/assets/5e9fe023-ffca-4949-b50c-18c027eec468" />
+<img width="988" height="358" alt="4170A16E-9791-43A6-B8DC-78E089ECD721" src="https://github.com/user-attachments/assets/5e9fe023-ffca-4949-b50c-18c027eec468" />
 
 
 The evaluation identified a false negative at position 220,026 in Sample A after stringent filtering. In JBrowse, there are numerous reads showing the alternate C allele at this position, indicating that the true SNP has strong support in the sequencing data. Despite this, the SNP was not identified in the stringent-filtered results. This suggests that the false negative may have resulted from the filtering process rather than a lack of sequencing coverage. The stringent filtering criteria could have removed a true SNP that failed one of the quality thresholds, even though the aligned reads supported the variant.False Negative 2 — Sample A
