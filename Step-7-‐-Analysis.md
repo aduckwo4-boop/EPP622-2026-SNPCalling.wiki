@@ -11,7 +11,16 @@ What are the relative merits and drawbacks of filtering? Interpret the above cha
 > Filtering can improve SNP calling by removing false positives, but it can also remove true SNPs, increasing the number of false negatives. In these results, gentle filtering generally improved precision while only slightly reducing recall, whereas stringent filtering removed more true SNPs and lowered F1 scores across all four samples. Sample A, which had no major quality issues, already had zero false positives in the raw calls, so filtering provided no benefit and instead increased false negatives from 125 to 228 with stringent filtering. Sample B, which had low coverage, had the lowest recall and the most false negatives even before filtering. Gentle filtering removed all 23 false positives while only losing three true positives, making it beneficial, but stringent filtering increased false negatives to 653. Sample C, which had adapter and poly-G contamination, performed similarly to Sample A after trimming, with only two false positives in the raw calls. Filtering removed those false positives but also removed true SNPs, slightly decreasing its F1 score. Sample D, which had lower sequencing quality, had 15 false positives in the raw calls, and gentle filtering reduced that number to one while only increasing false negatives from 141 to 149. This made gentle filtering beneficial for Sample D as well. Overall, filtering is useful when it removes a meaningful number of false positives without sacrificing too many true SNPs, particularly in samples with sequencing quality issues. However, it can be harmful when the original calls are already accurate or when stricter thresholds remove too many true variants. In this dataset, gentle filtering provided the best balance for Samples B and D, while raw calls performed best for Samples A and C.
 
 
-> Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+False Negative 1 — Sample B
+Chromosome: NC_001133.9 (Chromosome I)
+Position: 23,715
+Expected SNP: A to G
+
+<img width="994" height="516" alt="Screen Shot 2026-10-20 at 6 53 43 PM" src="https://github.com/user-attachments/assets/d2471886-cb2c-41ed-bfa7-ce8d5d26719d" />
+
+
+The evaluation identified a false negative at position 23,713 in Sample B, where the truth set contained an A-to-G SNP but the pipeline did not make a variant call. The JBrowse alignment showed relatively limited read coverage in this region, with no visible reads supporting the expected G allele at the SNP position. This suggests that insufficient sequencing coverage contributed to the missed call. Sample B had the lowest overall sequencing depth of the four samples, which likely made it more difficult to identify this variant.
 
 ## AI Analysis - Pipeline Audit
 
