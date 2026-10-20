@@ -12,17 +12,16 @@ What are the relative merits and drawbacks of filtering? Interpret the above cha
 
 
 Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
-False Negative 1 — Sample B
+>False Negative 1 — Sample B
 Chromosome: NC_001133.9 (Chromosome I)
 Position: 23,715
 Expected SNP: A to G
 
 <img width="994" height="516" alt="Screen Shot 2026-10-20 at 6 53 43 PM" src="https://github.com/user-attachments/assets/d2471886-cb2c-41ed-bfa7-ce8d5d26719d" />
 
-The evaluation identified a false negative at position 23,713 in Sample B, where the truth set contained an A-to-G SNP but the pipeline did not make a variant call. The JBrowse alignment showed relatively limited read coverage in this region, with no visible reads supporting the expected G allele at the SNP position. This suggests that insufficient sequencing coverage contributed to the missed call. Sample B had the lowest overall sequencing depth of the four samples, which likely made it more difficult to identify this variant.
+>The evaluation identified a false negative at position 23,713 in Sample B, where the truth set contained an A-to-G SNP but the pipeline did not make a variant call. The JBrowse alignment showed relatively limited read coverage in this region, with no visible reads supporting the expected G allele at the SNP position. This suggests that insufficient sequencing coverage contributed to the missed call. Sample B had the lowest overall sequencing depth of the four samples, which likely made it more difficult to identify this variant.
 
-False Negative 2 — Sample A
-
+>False Negative 2 — Sample A
 Chromosome: NC_001133.9 (Chromosome I)
 Position: 220,026
 Expected SNP: T to C
@@ -30,25 +29,27 @@ Expected SNP: T to C
 <img width="988" height="358" alt="4170A16E-9791-43A6-B8DC-78E089ECD721" src="https://github.com/user-attachments/assets/5e9fe023-ffca-4949-b50c-18c027eec468" />
 
 
-The evaluation identified a false negative at position 220,026 in Sample A after stringent filtering. In JBrowse, there are numerous reads showing the alternate C allele at this position, indicating that the true SNP has strong support in the sequencing data. Despite this, the SNP was not identified in the stringent-filtered results. This suggests that the false negative may have resulted from the filtering process rather than a lack of sequencing coverage. The stringent filtering criteria could have removed a true SNP that failed one of the quality thresholds, even though the aligned reads supported the variant.False Negative 2 — Sample A
+>The evaluation identified a false negative at position 220,026 in Sample A after stringent filtering. In JBrowse, there are numerous reads showing the alternate C allele at this position, indicating that the true SNP has strong support in the sequencing data. Despite this, the SNP was not identified in the stringent-filtered results. This suggests that the false negative may have resulted from the filtering process rather than a lack of sequencing coverage. The stringent filtering criteria could have removed a true SNP that failed one of the quality thresholds, even though the aligned reads supported the variant.
 
+>False Negative 2 — Sample A
 Chromosome: NC_001133.9 (Chromosome I)
 Position: 220,026
 Expected SNP: T to C
+<img width="1242" height="633" alt="4170A16E-9791-43A6-B8DC-78E089ECD721_1_105_c" src="https://github.com/user-attachments/assets/747794d7-aed5-4b2b-ab39-f1f6eef7c28b" />
 
-The evaluation identified a false negative at position 220,026 in Sample A after stringent filtering. In JBrowse, there are numerous reads showing the alternate C allele at this position, indicating that the true SNP has strong support in the sequencing data. Despite this, the SNP was not identified in the stringent-filtered results. This suggests that the false negative may have resulted from the filtering process rather than a lack of sequencing coverage. The stringent filtering criteria could have removed a true SNP that failed one of the quality thresholds, even though the aligned reads supported the variant.
+>The evaluation identified a false negative at position 220,026 in Sample A after stringent filtering. In JBrowse, there are numerous reads showing the alternate C allele at this position, indicating that the true SNP has strong support in the sequencing data. Despite this, the SNP was not identified in the stringent-filtered results. This suggests that the false negative may have resulted from the filtering process rather than a lack of sequencing coverage. The stringent filtering criteria could have removed a true SNP that failed one of the quality thresholds, even though the aligned reads supported the variant.
 
 
-False Positive 1 — Sample D
+>False Positive 1 — Sample D
 Chromosome: NC_001136.10 (Chromosome IV)
 Position: 13,644
 Called SNP: C to T
 
 <img width="988" height="358" alt="Screen Shot 2026-10-20 at 6 58 11 PM" src="https://github.com/user-attachments/assets/eb919cdf-d84c-4585-a29f-7fdab6b3b228" />
 
-The pipeline identified a C to T SNP at position 13,644 in Sample D, but the evaluation classified it as a false positive. In JBrowse, I could see a T mismatch at this position, showing that the alternate allele was present in the aligned reads. However, the variant had a very low quality score of 3.9 and a reported depth of only 1. This suggests that the variant was called based on insufficient sequencing evidence, potentially reflecting a sequencing error rather than a true SNP. The limited read support and low variant quality likely contributed to the false positive call.
+>The pipeline identified a C to T SNP at position 13,644 in Sample D, but the evaluation classified it as a false positive. In JBrowse, I could see a T mismatch at this position, showing that the alternate allele was present in the aligned reads. However, the variant had a very low quality score of 3.9 and a reported depth of only 1. This suggests that the variant was called based on insufficient sequencing evidence, potentially reflecting a sequencing error rather than a true SNP. The limited read support and low variant quality likely contributed to the false positive call.
 
-False Positive 2 — Sample B
+>False Positive 2 — Sample B
 Chromosome: NC_001136.10 (Chromosome IV)
 Position: 139,214
 Called SNP: T to A
@@ -56,7 +57,7 @@ Called SNP: T to A
 <img width="982" height="512" alt="Screen Shot 2026-10-20 at 7 00 57 PM" src="https://github.com/user-attachments/assets/becc0b83-8c3b-490f-b47f-fec936e38638" />
 
 
-The pipeline identified a T-to-A SNP at position 139,214 in Sample B, but the evaluation classified it as a false positive. In JBrowse, two reads showed the alternate A allele, while other reads supported the reference T allele. The variant had a low quality score and a reported depth of 6, indicating that the call was based on limited and inconsistent sequencing evidence. Since Sample B had low overall sequencing coverage, the small number of reads supporting the alternate allele may have caused the variant caller to incorrectly identify a SNP. This suggests that limited coverage and weak alternate allele support contributed to the false-positive call.
+>The pipeline identified a T-to-A SNP at position 139,214 in Sample B, but the evaluation classified it as a false positive. In JBrowse, two reads showed the alternate A allele, while other reads supported the reference T allele. The variant had a low quality score and a reported depth of 6, indicating that the call was based on limited and inconsistent sequencing evidence. Since Sample B had low overall sequencing coverage, the small number of reads supporting the alternate allele may have caused the variant caller to incorrectly identify a SNP. This suggests that limited coverage and weak alternate allele support contributed to the false-positive call.
 
 ## AI Analysis - Pipeline Audit
 
